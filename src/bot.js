@@ -13,6 +13,7 @@ const {
   formatDistance
 } = require("./utils/links");
 const specialPlaces = require("../data/special_places.json");
+const tips = require("../data/tips.json");
 
 if (!botToken) {
   throw new Error("BOT_TOKEN .env faylida mavjud emas! .env.example faylidan .env yarating.");
@@ -29,6 +30,7 @@ const BTN = {
   blind: "🦯 Ko‘zi ojizlar masjidi",
   notify: "🔔 Namoz xabarnomasini yoqish",
   location: "📍 Joylashuvni yuborish",
+  tips: "💡 Maslahatlar",
   help: "ℹ️ Yordam",
   menu: "🔙 Bosh menyu"
 };
@@ -37,7 +39,7 @@ function mainMenu() {
   return Markup.keyboard([
     [BTN.nearby, BTN.prayer],
     [BTN.women, BTN.blind],
-    [BTN.notify],
+    [BTN.notify, BTN.tips],
     [BTN.location],
     [BTN.help]
   ]).resize();
@@ -323,6 +325,11 @@ bot.hears(BTN.prayer, async (ctx) => {
   }
 });
 
+bot.hears(BTN.tips, async (ctx) => {
+  const list = tips.map((tip, i) => `${i + 1}. ${tip}`).join("\n");
+  await ctx.reply(`💡 Masjid odoblari:\n\n${list}`);
+});
+
 bot.hears(BTN.help, async (ctx) => {
   await ctx.reply(
     "🕌 Bot imkoniyatlari:\n\n" +
@@ -331,7 +338,8 @@ bot.hears(BTN.help, async (ctx) => {
     "👩 Ayollar va qizlar uchun masjidlar\n" +
     "🦯 Ko‘zi ojizlar masjidi\n" +
     "🕋 Namoz vaqtlarini ko‘rish\n" +
-    "🔔 Har bir namoz vaqtida xabarnoma"
+    "🔔 Har bir namoz vaqtida xabarnoma\n" +
+    "💡 Masjid odoblari bo‘yicha maslahatlar"
   );
 });
 

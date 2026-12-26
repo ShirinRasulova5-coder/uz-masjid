@@ -1,5 +1,5 @@
 const axios = require("axios");
-const { timezone, prayerMethod, asrSchool } = require("../config");
+const { timezone, prayerMethod, methodSettings, prayerTune, asrSchool } = require("../config");
 
 function getLocalDate() {
   const parts = new Intl.DateTimeFormat("en-GB", {
@@ -25,6 +25,8 @@ async function getPrayerTimes(lat, lon) {
         latitude: lat,
         longitude: lon,
         method: prayerMethod,
+        methodSettings,
+        tune: prayerTune,
         school: asrSchool,
         timezonestring: timezone
       },
