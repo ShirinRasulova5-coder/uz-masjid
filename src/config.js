@@ -9,7 +9,9 @@ module.exports = {
   prayerMethod: 3,
   // Asr vaqti uchun mazhab: 0 = Shofe'iy (hozirgi holat), 1 = Hanafiy.
   // O'zbekiston muftiyati taqvimi bilan solishtirib tanlang.
-  asrSchool: 0,
+  asrSchool: 1,
+  
   // Vaqt kirgandan keyin xabar yuborish uchun maksimal kechikish (daqiqa)
   notifyGraceMinutes: 5
 };
+ 
