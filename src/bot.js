@@ -326,8 +326,9 @@ bot.hears(BTN.prayer, async (ctx) => {
 });
 
 bot.hears(BTN.tips, async (ctx) => {
-  const list = tips.map((tip, i) => `${i + 1}. ${tip}`).join("\n");
-  await ctx.reply(`💡 Masjid odoblari:\n\n${list}`);
+  for (const tip of tips) {
+    await ctx.reply(tip, { parse_mode: "HTML" });
+  }
 });
 
 bot.hears(BTN.help, async (ctx) => {
